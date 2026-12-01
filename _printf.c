@@ -16,6 +16,7 @@ int _printf(const char *format, ...)
 	int j;
 	int count = 0;
 
+	/* Associate specifiers with their functions */
 	print_t fonction[] = {
 		{'c', _print_char},
 		{'s', _print_string},
@@ -32,11 +33,14 @@ int _printf(const char *format, ...)
 
 	va_start(argc, format);
 
+	/* Iterate through the format string */
 	while (format[i] != '\0')
 	{
 		if (format[i] == '%')
 		{
 			j = 0;
+
+			/* Search and execute the matching function */
 			while (fonction[j].spec != '\0')
 			{
 				if (format[i + 1] == fonction[j].spec)
@@ -44,18 +48,27 @@ int _printf(const char *format, ...)
 					count += fonction[j].f(&argc);
 					break;
 				}
-
+				
 				j++;
 			}
+
+			/* Handle unknown specifiers and trailing percent signs */
 			if (fonction[j].spec == '\0')
 			{
-				va_end(argc);
-				return (-1);
+				if (format[i + 1] == '\0')
+				{
+					va_end(argc);
+					return (-1);
+				}
+				_putchar('%');
+				_putchar(format[i + 1]);
+				count += 2;
 			}
 			i += 2;
 		}
 		else
 		{
+			/* Print ordinary characters */
 			_putchar(format[i]);
 			count++;
 			i++;
