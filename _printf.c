@@ -47,6 +47,11 @@ int _printf(const char *format, ...)
 
 				j++;
 			}
+			if (fonction[j].spec == '\0')
+			{
+				va_end(argc);
+				return (-1);
+			}
 			i += 2;
 		}
 		else
