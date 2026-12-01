@@ -1,7 +1,7 @@
 #include "main.h"
 
 /**
- * print_char - prints a single character
+ * _print_char - prints a single character
  * @args: pointer to the list of arguments
  *
  * Return: 1
@@ -16,7 +16,7 @@ int _print_char(va_list *args) /* pointeur vers la liste d'arguments */
 }
 
 /**
- * print_string - prints a string of characters
+ * _print_string - prints a string of characters
  * @args: pointer to the list of arguments
  *
  * Return: number of characters printed
@@ -44,7 +44,7 @@ int _print_string(va_list *args)
 }
 
 /**
- * print_percent - prints a percent sign
+ * _print_percent - prints a percent sign
  * @args: unused pointer to va_list
  *
  * Return: 1
@@ -57,7 +57,7 @@ int _print_percent(va_list *args)
 }
 
 /**
- * print_int - Prints an integer to standard output
+ * _print_int - Prints an integer to standard output
  * @args: A va_list pointing to the integer to print
  *
  * Return: The number of characters printed
